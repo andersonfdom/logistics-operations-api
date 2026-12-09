@@ -20,7 +20,7 @@ This API models that workflow with:
 ## Stack
 
 - Java 21
-- Spring Boot 3.4.1
+- Spring Boot 4.2.0
 - Spring Web MVC
 - Jakarta Bean Validation
 - Spring Boot Actuator

@@ -1,12 +1,12 @@
 package com.andersondom.logistics.api;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -27,7 +27,7 @@ class LogisticsControllerTest {
     private MockMvc mockMvc;
 
     @Autowired
-    private ObjectMapper objectMapper;
+    private JsonMapper jsonMapper;
 
     @Test
     void createsDeliveryAndUpdatesStatus() throws Exception {
@@ -47,7 +47,7 @@ class LogisticsControllerTest {
                 .andExpect(jsonPath("$.status").value("CREATED"))
                 .andReturn().getResponse().getContentAsString();
 
-        String id = objectMapper.readTree(response).get("id").asText();
+        String id = jsonMapper.readTree(response).get("id").asString();
 
         mockMvc.perform(patch("/api/v1/deliveries/{id}/status", id)
                         .contentType(MediaType.APPLICATION_JSON)
