@@ -4,6 +4,14 @@ A Java 21 and Spring Boot portfolio project for delivery tracking and operationa
 
 > This is an original portfolio project with sample operational concepts. It does not contain real customer, driver, address, or company data, and it is not presented as a production logistics platform.
 
+
+## Recruiter snapshot
+
+- **Role fit:** Senior Java / Backend / Full-stack Engineer.
+- **Proof in this repo:** Java 21, Spring Boot, REST API design, domain rules, Bean Validation, `ProblemDetail` errors, Actuator health checks, automated tests and Docker.
+- **Measured locally:** 7 tests run, 0 failures, 0 errors, 0 skipped.
+- **Honest scope:** portfolio project with in-memory storage and sample data; production evolution is listed below.
+
 ## Problem
 
 Operations teams need a reliable way to register deliveries, enforce valid status transitions, report incidents, and identify deliveries that require attention before a promised time is missed.
@@ -133,6 +141,13 @@ A production version should add:
 - distributed tracing, structured logs, metrics, and alerting;
 - rate limiting and API versioning governance;
 - integration with carrier, routing, notification, and proof-of-delivery systems.
+
+
+## Interview pitch
+
+> This project shows my core backend work: a Java 21 and Spring Boot API for delivery tracking and operational incidents. I focused on explicit status transitions, validation, consistent `ProblemDetail` errors, risk rules and automated tests. It is intentionally in-memory for portfolio scope; in production I would add PostgreSQL, authentication, idempotency, pagination, Kafka events and observability.
+
+**Como apresento em português:** “Esse projeto mostra meu núcleo Java/Spring Boot: API REST, regra de domínio, validação, erro padronizado, teste automatizado e Docker. É portfólio com memória; em produção, eu evoluiria com PostgreSQL, autenticação, idempotência, Kafka e observabilidade.”
 
 ## License
 
