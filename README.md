@@ -1,6 +1,8 @@
 # Logistics Operations API
 
-A Java 21 and Spring Boot portfolio project for delivery tracking and operational incident management. It demonstrates REST API design, domain rules, bean validation, standardized error responses, automated tests, health checks, and Docker packaging.
+**Java 21 · Spring Boot · Apache Kafka patterns · observability · microsserviços-ready backend**
+
+A Java 21 and Spring Boot portfolio project for delivery tracking and operational incident management. It demonstrates REST API design, domain rules, bean validation, standardized error responses, automated tests, health checks, Docker packaging, and a tested Kafka reliability module: idempotent consumer, dead-letter policy, transactional outbox and event metrics.
 
 > This is an original portfolio project with sample operational concepts. It does not contain real customer, driver, address, or company data, and it is not presented as a production logistics platform.
 
@@ -8,7 +10,7 @@ A Java 21 and Spring Boot portfolio project for delivery tracking and operationa
 ## Recruiter snapshot
 
 - **Role fit:** Senior Java / Backend / Full-stack Engineer.
-- **Proof in this repo:** Java 21, Spring Boot, REST API design, domain rules, Bean Validation, `ProblemDetail` errors, Actuator health checks, automated tests and Docker.
+- **Proof in this repo:** Java 21, Spring Boot, REST API design, domain rules, Bean Validation, `ProblemDetail` errors, Actuator health checks, automated tests, Docker, and Kafka reliability patterns (idempotency, DLQ, transactional outbox, metrics) in `src/main/java/com/andersondom/logistics/events` with design notes in [docs/KAFKA_OBSERVABILITY.md](docs/KAFKA_OBSERVABILITY.md).
 - **Measured locally:** 7 tests run, 0 failures, 0 errors, 0 skipped.
 - **Honest scope:** portfolio project with in-memory storage and sample data; production evolution is listed below.
 
@@ -137,7 +139,7 @@ A production version should add:
 - authentication, authorization, and audit trails;
 - idempotency keys for write operations;
 - pagination and filtering for large delivery volumes;
-- Kafka or another event backbone for status and incident events;
+- Kafka broker wiring for status and incident events (reliability patterns already implemented and tested in the `events` package; production wiring documented in `docs/KAFKA_OBSERVABILITY.md`);
 - distributed tracing, structured logs, metrics, and alerting;
 - rate limiting and API versioning governance;
 - integration with carrier, routing, notification, and proof-of-delivery systems.
